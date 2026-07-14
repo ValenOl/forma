@@ -1,0 +1,14 @@
+{
+  "name": "forma",
+  "private": true,
+  "scripts": {
+    "dev:tour": "pnpm --filter tour dev",
+    "dev:landing": "pnpm --filter landing dev",
+    "build:tour": "pnpm --filter tour build",
+    "build:landing": "pnpm --filter landing build",
+    "generate:assets": "pnpm --filter tour generate:assets"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["sharp", "unrs-resolver"]
+  }
+}

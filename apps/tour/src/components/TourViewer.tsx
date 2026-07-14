@@ -20,6 +20,7 @@ export function TourViewer() {
   const pluginRef = useRef<VirtualTourPlugin | null>(null);
   const [currentNodeId, setCurrentNodeId] = useState(START_NODE_ID);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [lastClick, setLastClick] = useState<string | null>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -73,10 +74,9 @@ export function TourViewer() {
     if (import.meta.env.DEV) {
       viewer.addEventListener("click", ({ data }) => {
         const sceneId = plugin.getCurrentNode()?.id ?? "unknown";
-        console.log(
-          `[tour] scene="${sceneId}" clicked position: yaw=${data.yaw.toFixed(3)}rad pitch=${data.pitch.toFixed(3)}rad ` +
-            `(yaw=${((data.yaw * 180) / Math.PI).toFixed(1)}deg pitch=${((data.pitch * 180) / Math.PI).toFixed(1)}deg)`
-        );
+        const line = `scene="${sceneId}" yaw=${((data.yaw * 180) / Math.PI).toFixed(1)}deg pitch=${((data.pitch * 180) / Math.PI).toFixed(1)}deg`;
+        console.log(`[tour] ${line}`);
+        setLastClick(line);
       });
     }
 
@@ -89,6 +89,9 @@ export function TourViewer() {
   return (
     <div className="tour-viewer">
       <div ref={containerRef} className="tour-viewer__panorama" />
+      {import.meta.env.DEV && lastClick && (
+        <div className="tour-calibration-overlay">{lastClick}</div>
+      )}
       <div className="tour-menu">
         <button
           type="button"

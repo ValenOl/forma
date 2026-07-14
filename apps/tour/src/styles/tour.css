@@ -165,3 +165,17 @@
   opacity: 1;
   transform: scaleY(0.55) scale(1);
 }
+
+.tour-calibration-overlay {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 1000;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-family: monospace;
+  font-size: 13px;
+  user-select: all;
+}

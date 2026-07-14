@@ -26,7 +26,7 @@ export function Hero() {
         </p>
         <div>
           <Link
-            href="/tour"
+            href="https://forma-tour.vercel.app"
             className="inline-flex h-14 items-center justify-center rounded-full bg-white px-8 text-base font-medium text-black transition-colors hover:bg-zinc-200"
           >
             Ver Tour Virtual 360°

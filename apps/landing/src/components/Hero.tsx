@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const TOUR_URL = "https://forma-tour.vercel.app";
+const EXTERIOR_URL = "/exterior";
 const EXIT_DURATION_MS = 400;
 
 function MenuIcon() {
@@ -43,6 +45,7 @@ function FullscreenIcon() {
 }
 
 export function Hero() {
+  const router = useRouter();
   const [visible, setVisible] = useState(false);
   const [exiting, setExiting] = useState(false);
 
@@ -51,7 +54,24 @@ export function Hero() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  function handleNavigate(e: React.MouseEvent<HTMLAnchorElement>) {
+  useEffect(() => {
+    function handlePageShow(event: PageTransitionEvent) {
+      if (event.persisted) {
+        setExiting(false);
+        setVisible(true);
+      }
+    }
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, []);
+
+  function handleVerExterior(e: React.MouseEvent<HTMLAnchorElement>) {
+    e.preventDefault();
+    setExiting(true);
+    setTimeout(() => router.push(EXTERIOR_URL), EXIT_DURATION_MS);
+  }
+
+  function handleTour(e: React.MouseEvent<HTMLAnchorElement>) {
     e.preventDefault();
     setExiting(true);
     setTimeout(() => {
@@ -114,15 +134,15 @@ export function Hero() {
           style={{ transitionDelay: shown ? "150ms" : "0ms" }}
         >
           <a
-            href={TOUR_URL}
-            onClick={handleNavigate}
+            href={EXTERIOR_URL}
+            onClick={handleVerExterior}
             className="rounded-full bg-[#081428] px-8 py-3.5 text-base font-medium text-white shadow-lg transition-all duration-300 ease-out hover:scale-110 hover:bg-[#0f2748]"
           >
             Ver Exterior
           </a>
           <a
             href={TOUR_URL}
-            onClick={handleNavigate}
+            onClick={handleTour}
             className="rounded-full bg-zinc-100 px-8 py-3.5 text-base font-medium text-[#081428] shadow-lg transition-all duration-300 ease-out hover:scale-110 hover:bg-white"
           >
             Tour 360°

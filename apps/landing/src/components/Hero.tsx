@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { MenuDrawer } from "@/components/MenuDrawer";
 
 const TOUR_URL = "https://forma-tour.vercel.app";
 const EXTERIOR_URL = "/exterior";
@@ -48,6 +49,7 @@ export function Hero() {
   const router = useRouter();
   const [visible, setVisible] = useState(false);
   const [exiting, setExiting] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => setVisible(true));
@@ -96,7 +98,10 @@ export function Hero() {
           shown ? "opacity-100" : "translate-y-2 opacity-0"
         }`}
       >
-        <button className="flex h-11 items-center gap-2 rounded-full bg-[#081428]/90 px-5 text-sm font-medium text-white backdrop-blur-sm transition-transform duration-300 ease-out hover:scale-105">
+        <button
+          onClick={() => setMenuOpen(true)}
+          className="flex h-11 items-center gap-2 rounded-full bg-[#081428]/90 px-5 text-sm font-medium text-white backdrop-blur-sm transition-transform duration-300 ease-out hover:scale-105"
+        >
           <MenuIcon />
           Menú
         </button>
@@ -113,22 +118,21 @@ export function Hero() {
         <FullscreenIcon />
       </button>
 
-      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-8 px-6 text-center">
+      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-8 px-6 text-center">
         <div
-          className={`rounded-2xl bg-white/90 px-10 py-7 shadow-xl backdrop-blur-sm transition-all duration-700 ease-out ${
+          className={`relative flex flex-col items-center gap-3 transition-all duration-700 ease-out ${
             shown ? "opacity-100" : "translate-y-3 opacity-0"
           }`}
         >
-          <span className="text-3xl font-semibold tracking-tight text-[#081428] sm:text-4xl">
-            FORMA
-          </span>
-          <span className="mt-1 block text-xs font-medium uppercase tracking-[0.3em] text-zinc-500">
-            Estudio de Arquitectura
+          <div className="absolute -inset-10 -z-10 rounded-full bg-white/80 blur-3xl sm:-inset-14" />
+          <Image src="/images/lt-logo.png" alt="LT Desarrollos" width={72} height={105} priority className="h-16 w-auto sm:h-20" />
+          <span className="text-xs font-medium uppercase tracking-[0.3em] text-[#081428]">
+            LT-Desarrollos
           </span>
         </div>
 
         <div
-          className={`flex flex-wrap items-center justify-center gap-4 transition-all duration-700 ease-out ${
+          className={`pointer-events-auto flex flex-wrap items-center justify-center gap-4 transition-all duration-700 ease-out ${
             shown ? "opacity-100" : "translate-y-3 opacity-0"
           }`}
           style={{ transitionDelay: shown ? "150ms" : "0ms" }}
@@ -149,6 +153,8 @@ export function Hero() {
           </a>
         </div>
       </div>
+
+      <MenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
     </section>
   );
 }

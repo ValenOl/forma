@@ -1,9 +1,68 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
+import { useEffect, useState } from "react";
+
+const TOUR_URL = "https://forma-tour.vercel.app";
+const EXIT_DURATION_MS = 400;
+
+function MenuIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M1 4h14M1 8h14M1 12h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function QrIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <rect x="1" y="1" width="5" height="5" stroke="currentColor" strokeWidth="1.3" />
+      <rect x="12" y="1" width="5" height="5" stroke="currentColor" strokeWidth="1.3" />
+      <rect x="1" y="12" width="5" height="5" stroke="currentColor" strokeWidth="1.3" />
+      <rect x="9" y="9" width="2" height="2" fill="currentColor" />
+      <rect x="13" y="9" width="4" height="2" fill="currentColor" />
+      <rect x="9" y="13" width="2" height="4" fill="currentColor" />
+      <rect x="13" y="14" width="4" height="3" fill="currentColor" />
+    </svg>
+  );
+}
+
+function FullscreenIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path
+        d="M6 1H1v5M12 1h5v5M12 17h5v-5M6 17H1v-5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export function Hero() {
+  const [visible, setVisible] = useState(false);
+  const [exiting, setExiting] = useState(false);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setVisible(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  function handleNavigate(e: React.MouseEvent<HTMLAnchorElement>) {
+    e.preventDefault();
+    setExiting(true);
+    setTimeout(() => {
+      window.location.href = TOUR_URL;
+    }, EXIT_DURATION_MS);
+  }
+
+  const shown = visible && !exiting;
+
   return (
-    <section className="relative flex min-h-screen w-full items-end overflow-hidden">
+    <section className="relative h-screen w-full overflow-hidden bg-black">
       <Image
         src="/images/facade-day.png"
         alt="Fachada del proyecto"
@@ -11,26 +70,63 @@ export function Hero() {
         priority
         className="object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/10" />
 
-      <div className="relative z-10 flex w-full flex-col gap-6 px-6 pb-20 sm:px-16 sm:pb-28">
-        <span className="text-sm font-medium uppercase tracking-[0.2em] text-zinc-300">
-          Forma · Estudio de Arquitectura
-        </span>
-        <h1 className="max-w-2xl text-4xl font-semibold leading-tight tracking-tight text-white sm:text-6xl">
-          Recorré el proyecto antes de que exista
-        </h1>
-        <p className="max-w-xl text-lg text-zinc-300">
-          Un tour virtual 360° interactivo, ambiente por ambiente, con la
-          fidelidad de estar ahí.
-        </p>
-        <div>
-          <Link
-            href="https://forma-tour.vercel.app"
-            className="inline-flex h-14 items-center justify-center rounded-full bg-white px-8 text-base font-medium text-black transition-colors hover:bg-zinc-200"
+      <div
+        className={`absolute left-6 top-6 z-10 flex items-center gap-3 transition-all duration-500 ease-out sm:left-8 sm:top-8 ${
+          shown ? "opacity-100" : "translate-y-2 opacity-0"
+        }`}
+      >
+        <button className="flex h-11 items-center gap-2 rounded-full bg-[#081428]/90 px-5 text-sm font-medium text-white backdrop-blur-sm transition-transform duration-300 ease-out hover:scale-105">
+          <MenuIcon />
+          Menú
+        </button>
+        <button className="flex h-11 w-11 items-center justify-center rounded-full bg-[#081428]/90 text-white backdrop-blur-sm transition-transform duration-300 ease-out hover:scale-105">
+          <QrIcon />
+        </button>
+      </div>
+
+      <button
+        className={`absolute right-6 top-6 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-zinc-100/90 text-[#081428] backdrop-blur-sm transition-all duration-500 ease-out hover:scale-105 sm:right-8 sm:top-8 ${
+          shown ? "opacity-100" : "translate-y-2 opacity-0"
+        }`}
+      >
+        <FullscreenIcon />
+      </button>
+
+      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-8 px-6 text-center">
+        <div
+          className={`rounded-2xl bg-white/90 px-10 py-7 shadow-xl backdrop-blur-sm transition-all duration-700 ease-out ${
+            shown ? "opacity-100" : "translate-y-3 opacity-0"
+          }`}
+        >
+          <span className="text-3xl font-semibold tracking-tight text-[#081428] sm:text-4xl">
+            FORMA
+          </span>
+          <span className="mt-1 block text-xs font-medium uppercase tracking-[0.3em] text-zinc-500">
+            Estudio de Arquitectura
+          </span>
+        </div>
+
+        <div
+          className={`flex flex-wrap items-center justify-center gap-4 transition-all duration-700 ease-out ${
+            shown ? "opacity-100" : "translate-y-3 opacity-0"
+          }`}
+          style={{ transitionDelay: shown ? "150ms" : "0ms" }}
+        >
+          <a
+            href={TOUR_URL}
+            onClick={handleNavigate}
+            className="rounded-full bg-[#081428] px-8 py-3.5 text-base font-medium text-white shadow-lg transition-all duration-300 ease-out hover:scale-110 hover:bg-[#0f2748]"
           >
-            Ver Tour Virtual 360°
-          </Link>
+            Ver Exterior
+          </a>
+          <a
+            href={TOUR_URL}
+            onClick={handleNavigate}
+            className="rounded-full bg-zinc-100 px-8 py-3.5 text-base font-medium text-[#081428] shadow-lg transition-all duration-300 ease-out hover:scale-110 hover:bg-white"
+          >
+            Tour 360°
+          </a>
         </div>
       </div>
     </section>

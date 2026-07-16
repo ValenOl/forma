@@ -135,7 +135,7 @@ function MenuItem({
     <li>
       <button
         onClick={onClick}
-        className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#081428] transition-colors duration-200 ease-out hover:bg-zinc-100 sm:gap-4 sm:px-4 sm:py-3.5 sm:text-base"
+        className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#081428] transition-colors duration-200 ease-out hover:bg-zinc-100 sm:[@media(min-height:720px)]:gap-4 sm:[@media(min-height:720px)]:px-4 sm:[@media(min-height:720px)]:py-3.5 sm:[@media(min-height:720px)]:text-base"
       >
         {icon}
         {label}
@@ -190,28 +190,28 @@ export function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => vo
       <nav
         aria-label="Menú principal"
         aria-hidden={!open}
-        className={`fixed left-4 top-1/2 z-50 flex max-h-[calc(100vh-2rem)] w-[380px] max-w-[88vw] flex-col overflow-y-auto rounded-[28px] bg-white p-5 shadow-2xl transition-all duration-500 ease-out sm:left-10 sm:max-h-[calc(100vh-3rem)] sm:rounded-[32px] sm:p-8 ${
+        className={`fixed left-4 top-1/2 z-50 flex max-h-[calc(100vh-2rem)] w-[380px] max-w-[88vw] flex-col overflow-y-auto rounded-[28px] bg-white p-5 shadow-2xl transition-all duration-500 ease-out sm:left-10 sm:rounded-[32px] sm:[@media(min-height:720px)]:max-h-[calc(100vh-3rem)] sm:[@media(min-height:720px)]:p-8 ${
           open ? "translate-x-0 -translate-y-1/2 opacity-100" : "-translate-x-6 -translate-y-1/2 opacity-0"
         }`}
         style={{ pointerEvents: open ? "auto" : "none" }}
       >
         <div className="flex items-start justify-between px-1">
           <div className="flex items-center gap-3">
-            <Image src="/images/lt-logo.png" alt="LT Desarrollos" width={72} height={105} className="h-7 w-auto sm:h-9" />
-            <span className="block text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-400 sm:text-xs">
+            <Image src="/images/lt-logo.png" alt="LT Desarrollos" width={72} height={105} className="h-7 w-auto sm:[@media(min-height:720px)]:h-9" />
+            <span className="block text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-400 sm:[@media(min-height:720px)]:text-xs">
               LT-Desarrollos
             </span>
           </div>
           <button
             onClick={onClose}
             aria-label="Cerrar menú"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-zinc-500 transition-colors duration-200 ease-out hover:bg-zinc-100 hover:text-[#081428] sm:h-10 sm:w-10"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-zinc-500 transition-colors duration-200 ease-out hover:bg-zinc-100 hover:text-[#081428] sm:[@media(min-height:720px)]:h-10 sm:[@media(min-height:720px)]:w-10"
           >
             <CloseIcon />
           </button>
         </div>
 
-        <ul className="mt-4 flex flex-col gap-0.5 sm:mt-7 sm:gap-1">
+        <ul className="mt-4 flex flex-col gap-0.5 sm:[@media(min-height:720px)]:mt-7 sm:[@media(min-height:720px)]:gap-1">
           {items.map((item) => (
             <MenuItem key={item.label} icon={item.icon} label={item.label} onClick={item.onClick} />
           ))}

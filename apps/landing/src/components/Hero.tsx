@@ -45,15 +45,38 @@ function FullscreenIcon() {
   );
 }
 
+function ExitFullscreenIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path
+        d="M1 6h5V1M17 6h-5V1M17 12h-5v5M1 12h5v5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function Hero() {
   const router = useRouter();
   const [visible, setVisible] = useState(false);
   const [exiting, setExiting] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => setVisible(true));
     return () => cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
+    function handleFullscreenChange() {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    }
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
   }, []);
 
   useEffect(() => {
@@ -79,6 +102,14 @@ export function Hero() {
     setTimeout(() => {
       window.location.href = TOUR_URL;
     }, EXIT_DURATION_MS);
+  }
+
+  function handleToggleFullscreen() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    } else {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
   }
 
   const shown = visible && !exiting;
@@ -111,11 +142,13 @@ export function Hero() {
       </div>
 
       <button
+        onClick={handleToggleFullscreen}
+        aria-label={isFullscreen ? "Salir de pantalla completa" : "Pantalla completa"}
         className={`absolute right-6 top-6 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-zinc-100/90 text-[#081428] backdrop-blur-sm transition-all duration-500 ease-out hover:scale-105 sm:right-8 sm:top-8 ${
           shown ? "opacity-100" : "translate-y-2 opacity-0"
         }`}
       >
-        <FullscreenIcon />
+        {isFullscreen ? <ExitFullscreenIcon /> : <FullscreenIcon />}
       </button>
 
       <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-8 px-6 text-center">

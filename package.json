@@ -7,8 +7,5 @@
     "build:tour": "pnpm --filter tour build",
     "build:landing": "pnpm --filter landing build",
     "generate:assets": "pnpm --filter tour generate:assets"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": ["sharp", "unrs-resolver"]
   }
 }

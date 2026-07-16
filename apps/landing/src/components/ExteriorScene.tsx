@@ -3,9 +3,11 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { MenuDrawer } from "@/components/MenuDrawer";
 
-const TOUR_URL = "https://forma-tour.vercel.app";
+const PLANTA_URL = "/planta";
 const EXIT_DURATION_MS = 400;
+const TRAVEL_DURATION_MS = 350;
 
 // facade-day.png is 3840x2581; the door pixel below was calibrated by eye on that image.
 const IMAGE_NATURAL_SIZE = { width: 3840, height: 2581 };
@@ -74,11 +76,30 @@ function BackIcon() {
   );
 }
 
+function MenuIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M1 4h14M1 8h14M1 12h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function DoorIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="3" y="1.5" width="10" height="13" rx="1" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="10.4" cy="8" r="0.9" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function ExteriorScene() {
   const router = useRouter();
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
   const [exiting, setExiting] = useState(false);
+  const [traveling, setTraveling] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const pinPosition = useObjectCoverPosition(sectionRef, DOOR_PIXEL, IMAGE_NATURAL_SIZE);
 
   useEffect(() => {
@@ -106,27 +127,45 @@ export function ExteriorScene() {
   function handlePin(e: React.MouseEvent<HTMLAnchorElement>) {
     e.preventDefault();
     setExiting(true);
-    setTimeout(() => {
-      window.location.href = TOUR_URL;
-    }, EXIT_DURATION_MS);
+    setTraveling(true);
+    setTimeout(() => router.push(PLANTA_URL), TRAVEL_DURATION_MS);
   }
 
   const shown = visible && !exiting;
 
   return (
     <section ref={sectionRef} className="relative h-screen w-full overflow-hidden bg-black">
-      <Image
-        src="/images/facade-day.png"
-        alt="Fachada del proyecto"
-        fill
-        priority
-        className="object-cover"
-      />
+      <div
+        className="absolute inset-0 transition-all"
+        style={{
+          opacity: exiting ? 0 : 1,
+          filter: traveling ? "blur(12px)" : "blur(0px)",
+          transitionDuration: `${traveling ? TRAVEL_DURATION_MS : EXIT_DURATION_MS}ms`,
+        }}
+      >
+        <Image
+          src="/images/facade-day.png"
+          alt="Fachada del proyecto"
+          fill
+          priority
+          className="object-cover"
+        />
+      </div>
+
+      <button
+        onClick={() => setMenuOpen(true)}
+        aria-label="Abrir menú"
+        className={`absolute left-6 top-6 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#081428]/90 text-white backdrop-blur-sm transition-all duration-500 ease-out hover:scale-105 sm:left-8 sm:top-8 ${
+          shown ? "opacity-100" : "translate-y-2 opacity-0"
+        }`}
+      >
+        <MenuIcon />
+      </button>
 
       <a
         href="/"
         onClick={handleBack}
-        className={`absolute left-6 top-6 z-10 flex h-11 items-center gap-2 rounded-full bg-[#081428]/90 px-5 text-sm font-medium text-white backdrop-blur-sm transition-all duration-500 ease-out hover:scale-105 sm:left-8 sm:top-8 ${
+        className={`absolute right-6 top-6 z-10 flex h-11 items-center gap-2 rounded-full bg-[#081428]/90 px-5 text-sm font-medium text-white backdrop-blur-sm transition-all duration-500 ease-out hover:scale-105 sm:right-8 sm:top-8 ${
           shown ? "opacity-100" : "translate-y-2 opacity-0"
         }`}
       >
@@ -135,7 +174,7 @@ export function ExteriorScene() {
       </a>
 
       <a
-        href={TOUR_URL}
+        href={PLANTA_URL}
         onClick={handlePin}
         aria-label="Ingresar por la puerta principal"
         className={`group absolute z-10 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-700 ease-out ${
@@ -143,9 +182,13 @@ export function ExteriorScene() {
         }`}
         style={pinPosition}
       >
-        <span className="pointer-events-none absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-300/0 blur-xl transition-all duration-500 ease-out group-hover:h-20 group-hover:w-20 group-hover:bg-amber-300/70" />
-        <span className="relative block h-4 w-4 rounded-full border-2 border-white bg-[#081428] shadow-md transition-transform duration-300 ease-out group-hover:scale-125" />
+        <span className="pointer-events-none absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full bg-amber-300/60" />
+        <span className="relative flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#081428] text-white shadow-md transition-transform duration-300 ease-out group-hover:scale-110">
+          <DoorIcon />
+        </span>
       </a>
+
+      <MenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
     </section>
   );
 }

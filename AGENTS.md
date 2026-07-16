@@ -53,6 +53,13 @@ Root scripts (run from repo root): `pnpm dev:landing`, `pnpm dev:tour`,
 - **Color identity:** navy `#081428` (+ `#0f2748` for hover-lighten) and zinc/white, distinct
   from the black/white reference site. Font is Geist (already loaded via `next/font/google`
   in `layout.tsx`) — don't reintroduce Arial/system fonts in `globals.css`.
+- **Short-screen (low viewport height) layouts:** a plain `sm:` breakpoint only checks width,
+  so a wide-but-short window (unmaximized browser, landscape mobile) can still get "desktop"
+  spacing and overflow vertically. Tailwind v4 lets you stack a normal breakpoint with an
+  arbitrary media query in one class — e.g. `sm:[@media(min-height:720px)]:gap-4` — so desktop
+  sizing only kicks in once there's actually enough height. See `MenuDrawer.tsx` for the
+  pattern; reuse it for any new desktop-sized spacing/sizing that could overflow on short
+  viewports.
 
 ## Deploys
 

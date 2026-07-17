@@ -144,7 +144,15 @@ function MenuItem({
   );
 }
 
-export function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function MenuDrawer({
+  open,
+  onClose,
+  onOpenPisos,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onOpenPisos: () => void;
+}) {
   const router = useRouter();
 
   useEffect(() => {
@@ -166,11 +174,21 @@ export function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => vo
     window.location.href = TOUR_URL;
   }
 
+  function goEdificio() {
+    onClose();
+    router.push("/exterior");
+  }
+
+  function goPisos() {
+    onClose();
+    onOpenPisos();
+  }
+
   const items = [
     { icon: <HomeIcon />, label: "Inicio", onClick: goHome },
     { icon: <TourIcon />, label: "Tour 360°", onClick: goTour },
-    { icon: <BuildingIcon />, label: "Edificio", onClick: onClose },
-    { icon: <LayersIcon />, label: "Pisos", onClick: onClose },
+    { icon: <BuildingIcon />, label: "Edificio", onClick: goEdificio },
+    { icon: <LayersIcon />, label: "Pisos", onClick: goPisos },
     { icon: <UnitsIcon />, label: "Unidades", onClick: onClose },
     { icon: <SparkleIcon />, label: "Amenities", onClick: onClose },
     { icon: <LocationIcon />, label: "Ubicación", onClick: onClose },

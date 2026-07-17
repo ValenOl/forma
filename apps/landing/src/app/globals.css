@@ -17,3 +17,9 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
+
+/* Tailwind's preflight resets <button> to cursor: default; every button here is
+   clickable, so restore the pointer cursor instead of adding cursor-pointer everywhere. */
+button:not(:disabled) {
+  cursor: pointer;
+}

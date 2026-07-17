@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MenuDrawer } from "@/components/MenuDrawer";
+import { PlantaModal } from "@/components/PlantaModal";
 
 const TOUR_URL = "https://forma-tour.vercel.app";
 const EXTERIOR_URL = "/exterior";
@@ -64,6 +65,7 @@ export function Hero() {
   const [visible, setVisible] = useState(false);
   const [exiting, setExiting] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [plantaOpen, setPlantaOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
@@ -187,7 +189,8 @@ export function Hero() {
         </div>
       </div>
 
-      <MenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <MenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} onOpenPisos={() => setPlantaOpen(true)} />
+      <PlantaModal open={plantaOpen} onClose={() => setPlantaOpen(false)} />
     </section>
   );
 }

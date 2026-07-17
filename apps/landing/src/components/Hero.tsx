@@ -121,7 +121,7 @@ export function Hero() {
   return (
     <section className="relative h-screen w-full overflow-hidden bg-black">
       <Image
-        src="/images/facade-day.png"
+        src="/images/facade-day.webp"
         alt="Fachada del proyecto"
         fill
         priority

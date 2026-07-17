@@ -9,7 +9,7 @@ const HIGHLIGHT_FADE_MS = 500;
 const MODAL_FADE_MS = 300;
 const FLOORS_TOGGLE_MS = 300;
 
-// floor-plan.png is 3840x2581; all pixel coordinates below were captured with the
+// floor-plan.webp is 3840x2581 (same dimensions as the original floor-plan.png); all pixel coordinates below were captured with the
 // /calibrate tool, clicking directly on this image.
 const IMAGE_NATURAL_SIZE = { width: 3840, height: 2581 };
 
@@ -113,7 +113,7 @@ const SECTORS: Sector[] = [
   {
     id: "cocina",
     label: "Cocina",
-    image: "/images/kitchen.png",
+    image: "/images/kitchen.webp",
     pixel: { x: 1653, y: 1208 },
     outline: COCINA_LIVING_OUTLINE,
     contains: "Isla con banqueta para 3, heladera y horno de acero inoxidable, mesada de cuarzo",
@@ -121,7 +121,7 @@ const SECTORS: Sector[] = [
   {
     id: "living",
     label: "Living",
-    image: "/images/living.png",
+    image: "/images/living.webp",
     pixel: { x: 1653, y: 1208 },
     outline: COCINA_LIVING_OUTLINE,
     contains: "Sofá y sillones, mesa ratona, TV y gran ventanal",
@@ -129,7 +129,7 @@ const SECTORS: Sector[] = [
   {
     id: "principal",
     label: "Dormitorio Principal",
-    image: "/images/primary-bedroom.png",
+    image: "/images/primary-bedroom.webp",
     pixel: { x: 2734, y: 558 },
     outline: PRINCIPAL_OUTLINE,
     contains: "Cama queen, dos mesas de luz, cómoda y alfombra circular",
@@ -137,7 +137,7 @@ const SECTORS: Sector[] = [
   {
     id: "secundario",
     label: "Dormitorio Secundario",
-    image: "/images/secondary-bedroom.png",
+    image: "/images/secondary-bedroom.webp",
     pixel: { x: 872, y: 1517 },
     outline: SECUNDARIO_OUTLINE,
     contains: "Cama queen, mesa de luz y ventanal con cortinas",
@@ -287,7 +287,7 @@ export function PlantaModal({ open, onClose }: { open: boolean; onClose: () => v
         <div ref={containerRef} className="relative h-full w-full overflow-hidden">
           <div className="absolute inset-0 scale-110">
             <Image
-              src="/images/floor-plan.png"
+              src="/images/floor-plan.webp"
               alt=""
               aria-hidden="true"
               fill
@@ -300,7 +300,7 @@ export function PlantaModal({ open, onClose }: { open: boolean; onClose: () => v
             style={{ left: imageBox.left, top: imageBox.top, width: imageBox.width, height: imageBox.height }}
           >
             <Image
-              src="/images/floor-plan.png"
+              src="/images/floor-plan.webp"
               alt="Planta de la vivienda"
               fill
               className="object-cover"

@@ -11,7 +11,7 @@ import { useObjectCoverPosition } from "@/hooks/useObjectCoverPosition";
 const TOUR_URL = "https://forma-tour.vercel.app";
 const EXIT_DURATION_MS = 400;
 
-// facade-day.png is 3840x2581; the door pixel below was calibrated by eye on that image.
+// facade-day.webp is 3840x2581 (same dimensions as the original facade-day.png); the door pixel below was calibrated by eye on that image.
 const IMAGE_NATURAL_SIZE = { width: 3840, height: 2581 };
 const DOOR_PIXEL = { x: 2200, y: 1722 };
 
@@ -101,7 +101,7 @@ export function ExteriorScene() {
         }}
       >
         <Image
-          src="/images/facade-day.png"
+          src="/images/facade-day.webp"
           alt="Fachada del proyecto"
           fill
           priority

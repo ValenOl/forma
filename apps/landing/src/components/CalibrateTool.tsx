@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 const IMAGES = [
-  { label: "floor-plan.png", src: "/images/floor-plan.png" },
-  { label: "facade-day.png", src: "/images/facade-day.png" },
+  { label: "floor-plan.webp", src: "/images/floor-plan.webp" },
+  { label: "facade-day.webp", src: "/images/facade-day.webp" },
 ];
 
 const GROUP_COLORS = ["#f59e0b", "#22c55e", "#3b82f6", "#ec4899", "#a855f7", "#14b8a6"];

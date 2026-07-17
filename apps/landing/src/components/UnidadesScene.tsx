@@ -33,11 +33,11 @@ const UNIDADES: Unidad[] = [
     banos: 2,
     tags: ["Garage", "Lavadero"],
     photos: [
-      "/images/facade-day.png",
-      "/images/living.png",
-      "/images/kitchen.png",
-      "/images/primary-bedroom.png",
-      "/images/secondary-bedroom.png",
+      "/images/facade-day.webp",
+      "/images/living.webp",
+      "/images/kitchen.webp",
+      "/images/primary-bedroom.webp",
+      "/images/secondary-bedroom.webp",
     ],
   },
   {
@@ -49,7 +49,7 @@ const UNIDADES: Unidad[] = [
     m2: 145,
     banos: 2,
     tags: ["Patio"],
-    photos: ["/images/facade-day.png"],
+    photos: ["/images/facade-day.webp"],
   },
   {
     id: "legend-ln",
@@ -60,7 +60,7 @@ const UNIDADES: Unidad[] = [
     m2: 210,
     banos: 3,
     tags: ["Garage", "Pileta"],
-    photos: ["/images/facade-day.png"],
+    photos: ["/images/facade-day.webp"],
   },
 ];
 
@@ -194,39 +194,33 @@ function UnidadCard({ unidad }: { unidad: Unidad }) {
   const [photoIndex, setPhotoIndex] = useState(0);
   const disponible = unidad.status === "disponible";
   const hasMultiplePhotos = unidad.photos.length > 1;
-  const [fading, setFading] = useState(false);
-
-  function goToPhoto(newIndex: number) {
-    setFading(true);
-    setTimeout(() => {
-      setPhotoIndex(newIndex);
-      requestAnimationFrame(() => setFading(false));
-    }, PHOTO_FADE_MS);
-  }
 
   function prevPhoto(e: React.MouseEvent) {
     e.stopPropagation();
-    goToPhoto((photoIndex - 1 + unidad.photos.length) % unidad.photos.length);
+    setPhotoIndex((i) => (i - 1 + unidad.photos.length) % unidad.photos.length);
   }
 
   function nextPhoto(e: React.MouseEvent) {
     e.stopPropagation();
-    goToPhoto((photoIndex + 1) % unidad.photos.length);
+    setPhotoIndex((i) => (i + 1) % unidad.photos.length);
   }
 
   return (
     <div className="overflow-hidden rounded-2xl bg-white shadow-lg transition-transform duration-300 ease-out hover:-translate-y-1">
       <div className="relative h-56 w-full overflow-hidden bg-zinc-200">
-        <Image
-          src={unidad.photos[photoIndex]}
-          alt={unidad.address}
-          fill
-          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-          className={`object-cover transition-opacity ease-in-out ${
-            disponible ? "" : "grayscale brightness-75"
-          } ${fading ? "opacity-0" : "opacity-100"}`}
-          style={{ transitionDuration: `${PHOTO_FADE_MS}ms` }}
-        />
+        {unidad.photos.map((photo, index) => (
+          <Image
+            key={photo}
+            src={photo}
+            alt={unidad.address}
+            fill
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+            className={`object-cover transition-opacity ease-in-out ${
+              disponible ? "" : "grayscale brightness-75"
+            } ${index === photoIndex ? "opacity-100" : "opacity-0"}`}
+            style={{ transitionDuration: `${PHOTO_FADE_MS}ms` }}
+          />
+        ))}
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/50 to-transparent" />
 
@@ -367,7 +361,7 @@ export function UnidadesScene() {
         <div className="sticky top-0 z-10 overflow-hidden px-6 pb-5 pt-6 sm:px-8 relative">
           <div className="absolute inset-0 -z-10 scale-110">
             <Image
-              src="/images/facade-day.png"
+              src="/images/facade-day.webp"
               alt=""
               aria-hidden="true"
               fill

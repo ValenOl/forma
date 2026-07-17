@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { MenuDrawer } from "@/components/MenuDrawer";
-import { PlantaModal } from "@/components/PlantaModal";
 import { UbicacionModal } from "@/components/UbicacionModal";
 import { useObjectCoverPosition } from "@/hooks/useObjectCoverPosition";
 
@@ -53,7 +52,6 @@ export function ExteriorScene() {
   const [exiting, setExiting] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [pinMenuOpen, setPinMenuOpen] = useState(false);
-  const [plantaOpen, setPlantaOpen] = useState(false);
   const [ubicacionOpen, setUbicacionOpen] = useState(false);
   const pinPosition = useObjectCoverPosition(sectionRef, DOOR_PIXEL, IMAGE_NATURAL_SIZE);
 
@@ -86,7 +84,8 @@ export function ExteriorScene() {
 
   function handleVerPorPiso() {
     setPinMenuOpen(false);
-    setPlantaOpen(true);
+    setExiting(true);
+    setTimeout(() => router.push("/pisos"), EXIT_DURATION_MS);
   }
 
   const shown = visible && !exiting;
@@ -178,10 +177,8 @@ export function ExteriorScene() {
       <MenuDrawer
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
-        onOpenPisos={() => setPlantaOpen(true)}
         onOpenUbicacion={() => setUbicacionOpen(true)}
       />
-      <PlantaModal open={plantaOpen} onClose={() => setPlantaOpen(false)} />
       <UbicacionModal open={ubicacionOpen} onClose={() => setUbicacionOpen(false)} />
     </section>
   );

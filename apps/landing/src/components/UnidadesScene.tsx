@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { MenuDrawer } from "@/components/MenuDrawer";
-import { PlantaModal } from "@/components/PlantaModal";
 import { UbicacionModal } from "@/components/UbicacionModal";
 
 const EXIT_DURATION_MS = 400;
@@ -299,7 +298,6 @@ export function UnidadesScene() {
   const [visible, setVisible] = useState(false);
   const [exiting, setExiting] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [plantaOpen, setPlantaOpen] = useState(false);
   const [ubicacionOpen, setUbicacionOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [query, setQuery] = useState("");
@@ -458,10 +456,8 @@ export function UnidadesScene() {
       <MenuDrawer
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
-        onOpenPisos={() => setPlantaOpen(true)}
         onOpenUbicacion={() => setUbicacionOpen(true)}
       />
-      <PlantaModal open={plantaOpen} onClose={() => setPlantaOpen(false)} />
       <UbicacionModal open={ubicacionOpen} onClose={() => setUbicacionOpen(false)} />
     </section>
   );

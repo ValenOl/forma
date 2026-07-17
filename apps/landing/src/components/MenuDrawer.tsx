@@ -147,12 +147,10 @@ function MenuItem({
 export function MenuDrawer({
   open,
   onClose,
-  onOpenPisos,
   onOpenUbicacion,
 }: {
   open: boolean;
   onClose: () => void;
-  onOpenPisos: () => void;
   onOpenUbicacion: () => void;
 }) {
   const router = useRouter();
@@ -188,7 +186,7 @@ export function MenuDrawer({
 
   function goPisos() {
     onClose();
-    onOpenPisos();
+    router.push("/pisos");
   }
 
   function goUbicacion() {

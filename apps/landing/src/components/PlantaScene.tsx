@@ -12,97 +12,97 @@ const CARD_FADE_MS = 400;
 const HIGHLIGHT_FADE_MS = 500;
 const FLOORS_TOGGLE_MS = 300;
 
-// floor-plan.webp is 5120x3441 — a sharper re-render at 4/3x the original
-// 3840x2581, same framing/margins (verified by comparing crops). All pixel
-// coordinates below were captured at 3840x2581 via the /calibrate tool and
-// scaled by 4/3 to match this image.
-const IMAGE_NATURAL_SIZE = { width: 5120, height: 3441 };
+// floor-plan.webp is 3840x2581 (same dimensions as the original floor-plan.png);
+// all pixel coordinates below were captured with the /calibrate tool, clicking
+// directly on this image. (A sharper 5120x3441 re-render was tried but reverted
+// for load-time reasons — see git history if revisiting this.)
+const IMAGE_NATURAL_SIZE = { width: 3840, height: 2581 };
 
 // Bounding box of the actual house (walls + driveway + car), excluding the lawn
 // margin — calibrated by eye. The smart-cover crop is allowed to eat into the lawn
 // but never past this box, so the house and its pins stay visible on any screen.
-const SAFE_BOUNDS = { left: 800, top: 53, right: 4613, bottom: 3387 };
+const SAFE_BOUNDS = { left: 600, top: 40, right: 3460, bottom: 2540 };
 
 type Point = { x: number; y: number };
 
 const COCINA_LIVING_OUTLINE: Point[] = [
-  { x: 1744, y: 221 },
-  { x: 1941, y: 227 },
-  { x: 1919, y: 133 },
-  { x: 2825, y: 133 },
-  { x: 2837, y: 1145 },
-  { x: 3552, y: 1140 },
-  { x: 3569, y: 1377 },
-  { x: 2843, y: 1377 },
-  { x: 2849, y: 1808 },
-  { x: 3535, y: 1791 },
-  { x: 3552, y: 2151 },
-  { x: 2860, y: 2163 },
-  { x: 2884, y: 2633 },
-  { x: 1559, y: 2623 },
-  { x: 1732, y: 239 },
+  { x: 1308, y: 166 },
+  { x: 1456, y: 170 },
+  { x: 1439, y: 100 },
+  { x: 2119, y: 100 },
+  { x: 2128, y: 859 },
+  { x: 2664, y: 855 },
+  { x: 2677, y: 1033 },
+  { x: 2132, y: 1033 },
+  { x: 2137, y: 1356 },
+  { x: 2651, y: 1343 },
+  { x: 2664, y: 1613 },
+  { x: 2145, y: 1622 },
+  { x: 2163, y: 1975 },
+  { x: 1169, y: 1967 },
+  { x: 1299, y: 179 },
 ];
 
 const SECUNDARIO_OUTLINE: Point[] = [
-  { x: 775, y: 1432 },
-  { x: 1649, y: 1440 },
-  { x: 1569, y: 2481 },
-  { x: 615, y: 2484 },
-  { x: 775, y: 1432 },
+  { x: 581, y: 1074 },
+  { x: 1237, y: 1080 },
+  { x: 1177, y: 1861 },
+  { x: 461, y: 1863 },
+  { x: 581, y: 1074 },
 ];
 
 const PRINCIPAL_OUTLINE: Point[] = [
-  { x: 2825, y: 308 },
-  { x: 4059, y: 313 },
-  { x: 4185, y: 1128 },
-  { x: 3215, y: 1140 },
-  { x: 3197, y: 837 },
-  { x: 2837, y: 837 },
-  { x: 2825, y: 320 },
+  { x: 2119, y: 231 },
+  { x: 3044, y: 235 },
+  { x: 3139, y: 846 },
+  { x: 2411, y: 855 },
+  { x: 2398, y: 628 },
+  { x: 2128, y: 628 },
+  { x: 2119, y: 240 },
 ];
 
 const GARAGE_OUTLINE: Point[] = [
-  { x: 3535, y: 1791 },
-  { x: 4279, y: 1779 },
-  { x: 4517, y: 3308 },
-  { x: 3668, y: 3313 },
-  { x: 3535, y: 1785 },
+  { x: 2651, y: 1343 },
+  { x: 3209, y: 1334 },
+  { x: 3388, y: 2481 },
+  { x: 2751, y: 2485 },
+  { x: 2651, y: 1339 },
 ];
 
 const LAVADERO_OUTLINE: Point[] = [
-  { x: 3616, y: 1785 },
-  { x: 3581, y: 1372 },
-  { x: 2849, y: 1377 },
-  { x: 2849, y: 1593 },
-  { x: 3087, y: 1587 },
-  { x: 3104, y: 1791 },
-  { x: 3616, y: 1779 },
+  { x: 2712, y: 1339 },
+  { x: 2686, y: 1029 },
+  { x: 2137, y: 1033 },
+  { x: 2137, y: 1195 },
+  { x: 2315, y: 1190 },
+  { x: 2328, y: 1343 },
+  { x: 2712, y: 1334 },
 ];
 
 const DORMITORIO2_OUTLINE: Point[] = [
-  { x: 1675, y: 936 },
-  { x: 1739, y: 215 },
-  { x: 971, y: 215 },
-  { x: 832, y: 1087 },
-  { x: 1395, y: 1093 },
-  { x: 1413, y: 948 },
-  { x: 1680, y: 936 },
+  { x: 1256, y: 702 },
+  { x: 1304, y: 161 },
+  { x: 728, y: 161 },
+  { x: 624, y: 815 },
+  { x: 1046, y: 820 },
+  { x: 1060, y: 711 },
+  { x: 1260, y: 702 },
 ];
 
 const BANIO_SUITE_OUTLINE: Point[] = [
-  { x: 3559, y: 1140 },
-  { x: 3616, y: 1773 },
-  { x: 4279, y: 1785 },
-  { x: 4192, y: 1133 },
-  { x: 3569, y: 1133 },
+  { x: 2669, y: 855 },
+  { x: 2712, y: 1330 },
+  { x: 3209, y: 1339 },
+  { x: 3144, y: 850 },
+  { x: 2677, y: 850 },
 ];
 
 const BANIO1_OUTLINE: Point[] = [
-  { x: 825, y: 1087 },
-  { x: 1401, y: 1087 },
-  { x: 1360, y: 1424 },
-  { x: 785, y: 1436 },
-  { x: 825, y: 1093 },
+  { x: 619, y: 815 },
+  { x: 1051, y: 815 },
+  { x: 1020, y: 1068 },
+  { x: 589, y: 1077 },
+  { x: 619, y: 820 },
 ];
 
 type Sector = {
@@ -119,7 +119,7 @@ const SECTORS: Sector[] = [
     id: "cocina",
     label: "Cocina",
     image: "/images/kitchen.webp",
-    pixel: { x: 2204, y: 1611 },
+    pixel: { x: 1653, y: 1208 },
     outline: COCINA_LIVING_OUTLINE,
     contains: "Isla con banqueta para 3, heladera y horno de acero inoxidable, mesada de cuarzo",
   },
@@ -127,7 +127,7 @@ const SECTORS: Sector[] = [
     id: "living",
     label: "Living",
     image: "/images/living.webp",
-    pixel: { x: 2204, y: 1611 },
+    pixel: { x: 1653, y: 1208 },
     outline: COCINA_LIVING_OUTLINE,
     contains: "Sofá y sillones, mesa ratona, TV y gran ventanal",
   },
@@ -135,7 +135,7 @@ const SECTORS: Sector[] = [
     id: "principal",
     label: "Dormitorio Principal",
     image: "/images/primary-bedroom.webp",
-    pixel: { x: 3645, y: 744 },
+    pixel: { x: 2734, y: 558 },
     outline: PRINCIPAL_OUTLINE,
     contains: "Cama queen, dos mesas de luz, cómoda y alfombra circular",
   },
@@ -143,38 +143,38 @@ const SECTORS: Sector[] = [
     id: "secundario",
     label: "Dormitorio Secundario",
     image: "/images/secondary-bedroom.webp",
-    pixel: { x: 1163, y: 2023 },
+    pixel: { x: 872, y: 1517 },
     outline: SECUNDARIO_OUTLINE,
     contains: "Cama queen, mesa de luz y ventanal con cortinas",
   },
   {
     id: "garage",
     label: "Garage",
-    pixel: { x: 4035, y: 2488 },
+    pixel: { x: 3026, y: 1866 },
     outline: GARAGE_OUTLINE,
   },
   {
     id: "lavadero",
     label: "Lavadero",
-    pixel: { x: 3232, y: 1604 },
+    pixel: { x: 2424, y: 1203 },
     outline: LAVADERO_OUTLINE,
   },
   {
     id: "dormitorio2",
     label: "Dormitorio 2",
-    pixel: { x: 1407, y: 611 },
+    pixel: { x: 1055, y: 458 },
     outline: DORMITORIO2_OUTLINE,
   },
   {
     id: "banio1",
     label: "Baño",
-    pixel: { x: 1133, y: 1291 },
+    pixel: { x: 850, y: 968 },
     outline: BANIO1_OUTLINE,
   },
   {
     id: "banio-suite",
     label: "Baño en Suite",
-    pixel: { x: 3843, y: 1477 },
+    pixel: { x: 2882, y: 1108 },
     outline: BANIO_SUITE_OUTLINE,
   },
 ];

@@ -369,11 +369,14 @@ export function PlantaScene() {
         style={{ opacity: exiting ? 0 : 1, transitionDuration: `${EXIT_DURATION_MS}ms` }}
       >
         <div className="absolute inset-0 scale-110">
+          {/* Tiny (32px-wide) derivative of floor-plan.webp, CSS-blurred — avoids fetching
+              the full 3.7MB image twice just to blur it. Regenerate via sharp if the source changes. */}
           <Image
-            src="/images/floor-plan.webp"
+            src="/images/floor-plan-blur.webp"
             alt=""
             aria-hidden="true"
             fill
+            sizes="100vw"
             className="object-cover blur-2xl brightness-50"
           />
         </div>
@@ -382,7 +385,14 @@ export function PlantaScene() {
           className="absolute"
           style={{ left: imageBox.left, top: imageBox.top, width: imageBox.width, height: imageBox.height }}
         >
-          <Image src="/images/floor-plan.webp" alt="Planta de la vivienda" fill priority className="object-cover" />
+          <Image
+            src="/images/floor-plan.webp"
+            alt="Planta de la vivienda"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
         </div>
 
         <svg className="absolute inset-0 h-full w-full">

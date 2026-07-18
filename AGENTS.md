@@ -135,6 +135,7 @@ same one:
    disk before suspecting the code — and confirm production separately before digging in,
    since dev-only slowness here is usually environmental, not a real bug.
 
-Always verify UI changes with real screenshots (e.g. a headless-browser script) rather
-than trusting the code alone — this project has been burned before by effects that looked
-right in code but weren't checked against the actual render.
+Verifying UI changes with real screenshots (e.g. a headless-browser script) instead of
+trusting the code alone is useful when this project has been burned before by effects that
+looked right in code but weren't checked against the actual render — but only do this for
+specific, targeted cases, and when asked, not as a default step on every change.

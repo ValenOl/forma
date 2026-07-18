@@ -120,6 +120,13 @@
   font-weight: 500;
 }
 
+/* Photo Sphere Viewer's virtual-tour-plugin defaults to a strong offset
+   drop-shadow on the arrow container, which reads as the pin floating
+   above the floor instead of sitting flush on it. */
+.psv-virtual-tour-arrows {
+  filter: none;
+}
+
 .tour-hotspot {
   position: relative;
   width: 100%;
@@ -127,9 +134,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* fixed (not camera-angle-derived) squash to read as a decal lying flat
-     on the floor, plus a soft shadow to ground it */
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
 }
 
 .tour-hotspot__ring {
@@ -138,32 +142,29 @@
   height: 55%;
   box-sizing: border-box;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  background: rgba(255, 255, 255, 0.12);
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  background: transparent;
   transform: scaleY(0.55);
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .tour-hotspot__dot {
   position: absolute;
-  width: 14%;
-  height: 14%;
+  width: 22%;
+  height: 22%;
   border-radius: 50%;
-  background: #4da3ff;
-  opacity: 0;
-  transform: scaleY(0.55) scale(0.4);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  background: rgba(255, 255, 255, 0.95);
+  transform: scaleY(0.55) scale(1);
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .psv-virtual-tour-link:hover .tour-hotspot__ring {
-  border-color: #4da3ff;
-  background: rgba(77, 163, 255, 0.2);
-  transform: scaleY(0.55) scale(1.15);
+  border-color: #fff;
+  transform: scaleY(0.55) scale(1.1);
 }
 
 .psv-virtual-tour-link:hover .tour-hotspot__dot {
-  opacity: 1;
-  transform: scaleY(0.55) scale(1);
+  transform: scaleY(0.55) scale(1.15);
 }
 
 .tour-calibration-overlay {

@@ -299,6 +299,7 @@ export function PlantaScene() {
   const [hoveredSectorId, setHoveredSectorId] = useState<string | null>(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [floorsCollapsed, setFloorsCollapsed] = useState(false);
+  const [floorPlanLoaded, setFloorPlanLoaded] = useState(false);
 
   const imageBox = useSmartCoverImageBox(containerRef, SAFE_BOUNDS, IMAGE_NATURAL_SIZE);
   const sectorPositions = useSmartCoverPositions(containerRef, SECTOR_PIXELS, SAFE_BOUNDS, IMAGE_NATURAL_SIZE);
@@ -391,55 +392,62 @@ export function PlantaScene() {
             fill
             priority
             sizes="100vw"
-            className="object-cover"
+            className="object-cover transition-opacity duration-500 ease-out"
+            style={{ opacity: floorPlanLoaded ? 1 : 0 }}
+            onLoad={() => setFloorPlanLoaded(true)}
           />
         </div>
 
-        <svg className="absolute inset-0 h-full w-full">
-          {SECTORS.map((sector) => (
-            <polygon
+        <div
+          className="pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out"
+          style={{ opacity: floorPlanLoaded ? 1 : 0 }}
+        >
+          <svg className="pointer-events-auto absolute inset-0 h-full w-full">
+            {SECTORS.map((sector) => (
+              <polygon
+                key={sector.id}
+                points={outlineToScreenPoints(sector.outline)}
+                className="cursor-pointer transition-opacity ease-in-out"
+                style={{
+                  opacity: highlightedSectorId === sector.id ? 1 : 0,
+                  transitionDuration: `${HIGHLIGHT_FADE_MS}ms`,
+                }}
+                onMouseEnter={() => setHoveredSectorId(sector.id)}
+                onMouseLeave={() => setHoveredSectorId(null)}
+                onClick={() => setSelectedSectorId(sector.id)}
+                fill={sector.image ? "#10b981" : "#ef4444"}
+                fillOpacity={0.3}
+                stroke={sector.image ? "#10b981" : "#ef4444"}
+                strokeOpacity={0.6}
+                strokeWidth={1}
+              />
+            ))}
+          </svg>
+
+          {SECTORS.map((sector, index) => (
+            <button
               key={sector.id}
-              points={outlineToScreenPoints(sector.outline)}
-              className="cursor-pointer transition-opacity ease-in-out"
-              style={{
-                opacity: highlightedSectorId === sector.id ? 1 : 0,
-                transitionDuration: `${HIGHLIGHT_FADE_MS}ms`,
-              }}
+              onClick={() => setSelectedSectorId(sector.id)}
               onMouseEnter={() => setHoveredSectorId(sector.id)}
               onMouseLeave={() => setHoveredSectorId(null)}
-              onClick={() => setSelectedSectorId(sector.id)}
-              fill={sector.image ? "#10b981" : "#ef4444"}
-              fillOpacity={0.3}
-              stroke={sector.image ? "#10b981" : "#ef4444"}
-              strokeOpacity={0.6}
-              strokeWidth={1}
-            />
+              aria-label={sector.label}
+              className="pointer-events-auto absolute z-10 -translate-x-1/2 -translate-y-1/2"
+              style={sectorPositions[index]}
+            >
+              <span
+                className={`block h-4 w-4 rounded-full border-2 border-white shadow-md ring-4 ring-black/10 transition-transform duration-300 ease-out hover:scale-125 ${
+                  sector.image ? "bg-emerald-500" : "bg-red-500"
+                }`}
+              />
+              {highlightedSectorId === sector.id && (
+                <span className="pointer-events-none absolute left-1/2 top-6 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#081428] shadow-md">
+                  <span className={`h-2 w-2 rounded-full ${sector.image ? "bg-emerald-500" : "bg-red-500"}`} />
+                  {sector.label}
+                </span>
+              )}
+            </button>
           ))}
-        </svg>
-
-        {SECTORS.map((sector, index) => (
-          <button
-            key={sector.id}
-            onClick={() => setSelectedSectorId(sector.id)}
-            onMouseEnter={() => setHoveredSectorId(sector.id)}
-            onMouseLeave={() => setHoveredSectorId(null)}
-            aria-label={sector.label}
-            className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
-            style={sectorPositions[index]}
-          >
-            <span
-              className={`block h-4 w-4 rounded-full border-2 border-white shadow-md ring-4 ring-black/10 transition-transform duration-300 ease-out hover:scale-125 ${
-                sector.image ? "bg-emerald-500" : "bg-red-500"
-              }`}
-            />
-            {highlightedSectorId === sector.id && (
-              <span className="pointer-events-none absolute left-1/2 top-6 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#081428] shadow-md">
-                <span className={`h-2 w-2 rounded-full ${sector.image ? "bg-emerald-500" : "bg-red-500"}`} />
-                {sector.label}
-              </span>
-            )}
-          </button>
-        ))}
+        </div>
       </div>
 
       <div

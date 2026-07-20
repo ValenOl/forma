@@ -27,8 +27,8 @@ export const scenes: VirtualTourNode[] = [
     name: "Entrada",
     panorama: tilesFor("entrance"),
     links: [
-      { nodeId: "kitchen-dining", position: { yaw: "11.2deg", pitch: "-17.3deg" } },
-      { nodeId: "exterior", position: { yaw: "275.6deg", pitch: "5.6deg" } },
+      { nodeId: "kitchen-dining", position: { yaw: "2.2deg", pitch: "-35.8deg" } },
+      { nodeId: "exterior", position: { yaw: "281.6deg", pitch: "-71.9deg" } },
     ],
   },
   {
@@ -37,8 +37,8 @@ export const scenes: VirtualTourNode[] = [
     panorama: tilesFor("kitchen-dining"),
     links: [
       { nodeId: "entrance", position: { yaw: "149.7deg", pitch: "-2.5deg" } },
-      { nodeId: "hallway", position: { yaw: "279.9deg", pitch: "-2.5deg" } },
-      { nodeId: "primary-bedroom", position: { yaw: "95.3deg", pitch: "-3.1deg" } },
+      { nodeId: "hallway", position: { yaw: "274.0deg", pitch: "-30.0deg" } },
+      { nodeId: "primary-bedroom", position: { yaw: "97.9deg", pitch: "-23.9deg" } },
     ],
   },
   {
@@ -46,10 +46,10 @@ export const scenes: VirtualTourNode[] = [
     name: "Pasillo",
     panorama: tilesFor("hallway"),
     links: [
-      { nodeId: "kitchen-dining", position: { yaw: "245.8deg", pitch: "-24.5deg" } },
-      { nodeId: "bedroom-1", position: { yaw: "336.0deg", pitch: "18.2deg" } },
-      { nodeId: "bedroom-2", position: { yaw: "160deg", pitch: "0deg" } },
-      { nodeId: "primary-bedroom", position: { yaw: "248.2deg", pitch: "-1.6deg" } },
+      { nodeId: "kitchen-dining", position: { yaw: "242.4deg", pitch: "-52.4deg" } },
+      { nodeId: "bedroom-1", position: { yaw: "335.8deg", pitch: "-36.8deg" } },
+      { nodeId: "bedroom-2", position: { yaw: "151.1deg", pitch: "-56.0deg" } },
+      { nodeId: "primary-bedroom", position: { yaw: "250.2deg", pitch: "-15.5deg" } },
     ],
   },
   {
@@ -57,8 +57,8 @@ export const scenes: VirtualTourNode[] = [
     name: "Dormitorio 1",
     panorama: tilesFor("bedroom-1"),
     links: [
-      { nodeId: "hallway", position: { yaw: "144deg", pitch: "0deg" } },
-      { nodeId: "bedroom-2", position: { yaw: "121.2deg", pitch: "-0.8deg" } },
+      { nodeId: "hallway", position: { yaw: "122.4deg", pitch: "-48.5deg" } },
+      { nodeId: "bedroom-2", position: { yaw: "121.2deg", pitch: "-21.5deg" } },
     ],
   },
   {
@@ -66,8 +66,8 @@ export const scenes: VirtualTourNode[] = [
     name: "Dormitorio 2",
     panorama: tilesFor("bedroom-2"),
     links: [
-      { nodeId: "hallway", position: { yaw: "250.8deg", pitch: "-38.8deg" } },
-      { nodeId: "bedroom-1", position: { yaw: "254.5deg", pitch: "-0.1deg" } },
+      { nodeId: "hallway", position: { yaw: "247.9deg", pitch: "-50.5deg" } },
+      { nodeId: "bedroom-1", position: { yaw: "253.2deg", pitch: "-21.6deg" } },
     ],
   },
   {
@@ -75,8 +75,8 @@ export const scenes: VirtualTourNode[] = [
     name: "Dormitorio Principal",
     panorama: tilesFor("primary-bedroom"),
     links: [
-      { nodeId: "kitchen-dining", position: { yaw: "148.4deg", pitch: "-0.6deg" } },
-      { nodeId: "primary-bathroom", position: { yaw: "55.7deg", pitch: "3.2deg" } },
+      { nodeId: "kitchen-dining", position: { yaw: "134.3deg", pitch: "-51.5deg" } },
+      { nodeId: "primary-bathroom", position: { yaw: "42.3deg", pitch: "-29.9deg" } },
     ],
   },
   {

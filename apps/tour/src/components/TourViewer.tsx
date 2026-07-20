@@ -1,87 +1,59 @@
 import { useEffect, useRef, useState } from "react";
-import { Viewer } from "@photo-sphere-viewer/core";
-import { VirtualTourPlugin } from "@photo-sphere-viewer/virtual-tour-plugin";
-import { EquirectangularTilesAdapter } from "@photo-sphere-viewer/equirectangular-tiles-adapter";
-import { scenes, START_NODE_ID } from "../tour/scenes";
+import { createTourViewer } from "../tour/createViewer";
+import { TourMenuDrawer } from "./TourMenuDrawer";
 
 import "@photo-sphere-viewer/core/index.css";
 import "@photo-sphere-viewer/virtual-tour-plugin/index.css";
 import "../styles/tour.css";
 
-function createHotspotMarker(): HTMLElement {
-  const el = document.createElement("div");
-  el.className = "tour-hotspot";
-  el.innerHTML = `<span class="tour-hotspot__ring"></span><span class="tour-hotspot__dot"></span>`;
-  return el;
+const LANDING_URL = "https://forma-landing-theta.vercel.app";
+
+function MenuIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M1 4h14M1 8h14M1 12h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function QrIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <rect x="1" y="1" width="5" height="5" stroke="currentColor" strokeWidth="1.3" />
+      <rect x="12" y="1" width="5" height="5" stroke="currentColor" strokeWidth="1.3" />
+      <rect x="1" y="12" width="5" height="5" stroke="currentColor" strokeWidth="1.3" />
+      <rect x="9" y="9" width="2" height="2" fill="currentColor" />
+      <rect x="13" y="9" width="4" height="2" fill="currentColor" />
+      <rect x="9" y="13" width="2" height="4" fill="currentColor" />
+      <rect x="13" y="14" width="4" height="3" fill="currentColor" />
+    </svg>
+  );
+}
+
+function BackIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M10 13 5 8l5-5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
 
 export function TourViewer() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const pluginRef = useRef<VirtualTourPlugin | null>(null);
-  const [currentNodeId, setCurrentNodeId] = useState(START_NODE_ID);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [lastClick, setLastClick] = useState<string | null>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;
 
-    const viewer = new Viewer({
-      container: containerRef.current,
-      adapter: EquirectangularTilesAdapter,
-      // Wider FOV shows more of the room but stretches things near the edges
-      // (normal perspective/keystoning); narrower feels zoomed in. maxFov
-      // caps how far out the user can zoom, so they can't go past ~78° —
-      // zoom level 0 now maps to that cap, so it's also the opening view.
-      minFov: 30,
-      maxFov: 78,
-      defaultZoomLvl: 0,
-      navbar: false,
-      plugins: [
-        [
-          VirtualTourPlugin,
-          {
-            positionMode: "manual",
-            renderMode: "2d",
-            nodes: scenes,
-            startNodeId: START_NODE_ID,
-            arrowStyle: {
-              element: createHotspotMarker,
-              size: { width: 60, height: 60 },
-            },
-            // rotateTo defaults to the clicked hotspot's angle (yaw/pitch
-            // carries straight through into the new scene) — that's what
-            // gives the "walking forward" continuity, since each link's
-            // position is calibrated consistently below.
-            transitionOptions: {
-              effect: "fade",
-              speed: "8rpm",
-              rotation: true,
-              showLoader: true,
-            },
-          },
-        ],
-      ],
-    });
-
-    const plugin = viewer.getPlugin(VirtualTourPlugin) as VirtualTourPlugin;
-    pluginRef.current = plugin;
-    plugin.addEventListener("node-changed", ({ node }) => {
-      setCurrentNodeId(node.id);
-    });
-
-    // Dev calibration helper: click anywhere on the panorama to log its
-    // yaw/pitch to the console, for fine-tuning links in tour/scenes.ts.
-    if (import.meta.env.DEV) {
-      viewer.addEventListener("click", ({ data }) => {
-        const sceneId = plugin.getCurrentNode()?.id ?? "unknown";
-        const line = `scene="${sceneId}" yaw=${((data.yaw * 180) / Math.PI).toFixed(1)}deg pitch=${((data.pitch * 180) / Math.PI).toFixed(1)}deg`;
-        console.log(`[tour] ${line}`);
-        setLastClick(line);
-      });
-    }
+    const { viewer } = createTourViewer(containerRef.current);
 
     return () => {
-      pluginRef.current = null;
       viewer.destroy();
     };
   }, []);
@@ -89,36 +61,29 @@ export function TourViewer() {
   return (
     <div className="tour-viewer">
       <div ref={containerRef} className="tour-viewer__panorama" />
-      {import.meta.env.DEV && lastClick && (
-        <div className="tour-calibration-overlay">{lastClick}</div>
-      )}
-      <div className="tour-menu">
+
+      <div className="absolute left-6 top-6 z-10 flex items-center gap-3 sm:left-8 sm:top-8">
         <button
-          type="button"
-          className="tour-menu__toggle"
-          aria-expanded={isMenuOpen}
-          onClick={() => setIsMenuOpen((open) => !open)}
+          onClick={() => setIsMenuOpen(true)}
+          aria-label="Abrir menú"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-[#081428]/90 text-white backdrop-blur-sm transition-transform duration-300 ease-out hover:scale-105"
         >
-          Ambientes
-          <span className="tour-menu__chevron" data-open={isMenuOpen} />
+          <MenuIcon />
         </button>
-        <nav className="tour-menu__panel" data-open={isMenuOpen}>
-          {scenes.map((scene) => (
-            <button
-              key={scene.id}
-              type="button"
-              className="tour-menu__item"
-              data-active={scene.id === currentNodeId}
-              onClick={() => {
-                pluginRef.current?.setCurrentNode(scene.id);
-                setIsMenuOpen(false);
-              }}
-            >
-              {scene.name}
-            </button>
-          ))}
-        </nav>
+        <button className="flex h-11 w-11 items-center justify-center rounded-full bg-[#081428]/90 text-white backdrop-blur-sm transition-transform duration-300 ease-out hover:scale-105">
+          <QrIcon />
+        </button>
       </div>
+
+      <a
+        href={LANDING_URL}
+        className="absolute right-6 top-6 z-10 flex h-11 items-center gap-2 rounded-full bg-[#081428]/90 px-5 text-sm font-medium text-white backdrop-blur-sm transition-transform duration-300 ease-out hover:scale-105 sm:right-8 sm:top-8"
+      >
+        <BackIcon />
+        Volver
+      </a>
+
+      <TourMenuDrawer open={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
     </div>
   );
 }

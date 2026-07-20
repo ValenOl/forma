@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/calibrate", "destination": "/index.html" }]
+}

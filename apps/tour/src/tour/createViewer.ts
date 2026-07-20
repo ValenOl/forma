@@ -22,6 +22,9 @@ export function createTourViewer(container: HTMLElement) {
     maxFov: 78,
     defaultZoomLvl: 0,
     navbar: false,
+    // Opening view of the start node (exterior), calibrated via /calibrate.
+    defaultYaw: "8.0deg",
+    defaultPitch: "-3.1deg",
     plugins: [
       [
         VirtualTourPlugin,
@@ -42,7 +45,7 @@ export function createTourViewer(container: HTMLElement) {
             effect: "fade",
             speed: "8rpm",
             rotation: true,
-            showLoader: true,
+            showLoader: false,
           },
         },
       ],

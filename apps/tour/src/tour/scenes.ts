@@ -93,4 +93,4 @@ export const scenes: VirtualTourNode[] = [
   },
 ];
 
-export const START_NODE_ID = "entrance";
+export const START_NODE_ID = "exterior";

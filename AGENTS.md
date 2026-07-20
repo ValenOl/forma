@@ -67,6 +67,47 @@ just the house, then reverted — the load-time cost wasn't worth the sharpness 
 wide is the current sweet spot for both calibrated images; if you revisit this, re-check
 actual load time in production before keeping a bump, not just visual quality.
 
+## tour app (`apps/tour`)
+
+Uses `@photo-sphere-viewer/virtual-tour-plugin` (`positionMode: "manual"`, `renderMode: "2d"`).
+Scenes/links live in `src/tour/scenes.ts`; the viewer is built in `src/tour/createViewer.ts`.
+
+- **`/calibrate` route** (`CalibrateView.tsx`) logs `scene="<id>" yaw=Xdeg pitch=Ydeg` on
+  click over the live panorama — the only practical way to get correct hotspot coordinates,
+  since you can't click inside a 360° viewer from code. Workflow: user opens
+  `https://forma-tour.vercel.app/calibrate`, navigates via the "Ambientes" menu, clicks the
+  target point, pastes back the overlay line + which scene the pin should link *to*. Then
+  `grep` `scenes.ts` for that scene's `links` array, confirm which entry matches the target
+  (some scenes like `hallway` have multiple incoming links — don't guess from paste order if
+  it's ambiguous, ask), and edit only that link's `position`.
+- **Two distinct angles per link, don't conflate them.** A link's `position` (yaw/pitch) is
+  used BOTH to place the hotspot marker in the origin scene AND, by the plugin's default, as
+  the camera angle the destination scene opens on after the transition. Those are not the
+  same thing — a marker calibrated to sit near the floor for correct placement will also make
+  the *arrival* view point at the floor. Fix: give a link an optional
+  `data: { arrivalView: { yaw, pitch } }` in `scenes.ts`; `transitionOptions` in
+  `createViewer.ts` is a callback that uses `fromLink.data.arrivalView` as `rotateTo` when
+  present, and falls back to the old marker-angle behavior otherwise — so links can be
+  migrated one at a time. Calibrated so far (via `/calibrate`): entrance→exterior
+  (also reused as the viewer's `defaultYaw`/`defaultPitch` since exterior is the start node),
+  entrance→kitchen-dining, kitchen-dining→hallway, bedroom-1→hallway, hallway→bedroom-2,
+  bedroom-2→hallway, hallway→primary-bedroom. Still uncalibrated (old marker-angle fallback):
+  hallway→kitchen-dining, bedroom-1↔bedroom-2, kitchen-dining→entrance,
+  kitchen-dining→primary-bedroom, primary-bedroom→kitchen-dining,
+  primary-bedroom↔primary-bathroom, exterior→entrance.
+- **Transition speed.** `transitionOptions.speed` is a single value shared by both the fade
+  effect and the forced `rotation: true` camera pan on every link — there's no separate
+  fade/rotate timing today. Was `"8rpm"` (≈48°/s, felt heavy especially on large-angle links),
+  raised to `"20rpm"` (≈120°/s, closer to the plugin's typical default). If it still feels
+  slow on a specific large-angle link, the next move is switching to the object form of
+  `speed` to decouple fade timing from rotation timing, not raising the shared value further.
+- **Fast-track convention:** small one-line data tweaks in `scenes.ts`/`createViewer.ts`
+  (hotspot coordinates, arrivalView angles, transition speed) get committed and pushed
+  straight to `master` — no PR — since auto-deploy handles the rest. Run `pnpm build` +
+  `pnpm lint` in `apps/tour` first regardless; it's cheap and catches typos in yaw/pitch
+  strings. This fast-track is specific to this class of low-risk tour data change, not a
+  blanket "skip review" rule for the repo.
+
 ## Conventions established this project
 
 - **Fade transitions everywhere.** Any screen that navigates away from itself (Hero → tour,
@@ -105,14 +146,26 @@ actual load time in production before keeping a bump, not just visual quality.
 
 ## Deploys
 
-Both `forma-tour` and `forma-landing` are Vercel projects linked via `vercel link`
-(`.vercel/project.json` in each app), **not connected to GitHub's git integration**. Pushing
-to GitHub does NOT trigger a deploy. To ship a change:
+`forma-tour` and `forma-landing` are separate Vercel projects with **different deploy
+triggers** — don't assume they behave the same way:
 
-```
-cd apps/landing && npx vercel --prod   # forma-landing-theta.vercel.app
-cd apps/tour && npx vercel --prod      # forma-tour.vercel.app
-```
+- **`forma-tour`** (project ID `prj_6dWjVGnyPRFCwOATtyn771FMYtjG`, team
+  `team_8KM8xHqvwYeQ6rgrTkA7OLed` / `valenolivero94-gmailcoms-projects`) **is connected to
+  GitHub's git integration** (Root Directory set to `apps/tour`). Pushing to `master`
+  auto-builds and deploys to production (`forma-tour.vercel.app`) — no manual step needed.
+  Verify with `npx vercel ls` from `apps/tour` (look for a recent `Ready`/`Production` row);
+  the Vercel MCP's `list_deployments` tool 403s on this project/team, so use the CLI instead.
+  If a push doesn't show up as a new deployment, suspect the GitHub connection broke rather
+  than assuming a manual deploy is required. A manual deploy should basically never be
+  needed; if one ever is, use the Vercel dashboard's redeploy button, not the CLI — the
+  repo root's own `.vercel/project.json` points at an unrelated third project literally
+  named `forma`, so running `vercel --prod` from the repo root (or with the wrong cwd)
+  deploys the wrong thing.
+- **`forma-landing`** — never confirmed to have the same GitHub auto-deploy wired up; treat
+  it as manual until checked. To ship a change:
+  ```
+  cd apps/landing && npx vercel --prod   # forma-landing-theta.vercel.app
+  ```
 
 ## Dev environment gotcha (WSL/drvfs)
 

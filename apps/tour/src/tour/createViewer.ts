@@ -1,5 +1,5 @@
 import { Viewer } from "@photo-sphere-viewer/core";
-import { VirtualTourPlugin } from "@photo-sphere-viewer/virtual-tour-plugin";
+import { VirtualTourPlugin, type VirtualTourLink } from "@photo-sphere-viewer/virtual-tour-plugin";
 import { EquirectangularTilesAdapter } from "@photo-sphere-viewer/equirectangular-tiles-adapter";
 import { scenes, START_NODE_ID } from "./scenes";
 
@@ -37,16 +37,18 @@ export function createTourViewer(container: HTMLElement) {
             element: createHotspotMarker,
             size: { width: 60, height: 60 },
           },
-          // rotateTo defaults to the clicked hotspot's angle (yaw/pitch
-          // carries straight through into the new scene) — that's what
-          // gives the "walking forward" continuity, since each link's
-          // position is calibrated consistently in scenes.ts.
-          transitionOptions: {
-            effect: "fade",
+          // rotateTo defaults to the clicked hotspot's own yaw/pitch, which
+          // is calibrated for marker placement in the ORIGIN scene and can
+          // point somewhere awkward (e.g. at the floor) once carried over
+          // as the arrival view of the DESTINATION scene. When a link
+          // defines data.arrivalView (see scenes.ts), use that instead.
+          transitionOptions: (_toNode: unknown, _fromNode: unknown, fromLink?: VirtualTourLink) => ({
+            effect: "fade" as const,
             speed: "8rpm",
             rotation: true,
             showLoader: false,
-          },
+            ...(fromLink?.data?.arrivalView ? { rotateTo: fromLink.data.arrivalView } : {}),
+          }),
         },
       ],
     ],

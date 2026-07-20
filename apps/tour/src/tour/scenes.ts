@@ -27,8 +27,16 @@ export const scenes: VirtualTourNode[] = [
     name: "Entrada",
     panorama: tilesFor("entrance"),
     links: [
-      { nodeId: "kitchen-dining", position: { yaw: "2.2deg", pitch: "-35.8deg" } },
-      { nodeId: "exterior", position: { yaw: "281.6deg", pitch: "-71.9deg" } },
+      {
+        nodeId: "kitchen-dining",
+        position: { yaw: "2.2deg", pitch: "-35.8deg" },
+        data: { arrivalView: { yaw: "350.8deg", pitch: "2.6deg" } },
+      },
+      {
+        nodeId: "exterior",
+        position: { yaw: "281.6deg", pitch: "-71.9deg" },
+        data: { arrivalView: { yaw: "8.0deg", pitch: "-3.1deg" } },
+      },
     ],
   },
   {
@@ -37,7 +45,11 @@ export const scenes: VirtualTourNode[] = [
     panorama: tilesFor("kitchen-dining"),
     links: [
       { nodeId: "entrance", position: { yaw: "146.2deg", pitch: "-20.1deg" } },
-      { nodeId: "hallway", position: { yaw: "274.0deg", pitch: "-30.0deg" } },
+      {
+        nodeId: "hallway",
+        position: { yaw: "274.0deg", pitch: "-30.0deg" },
+        data: { arrivalView: { yaw: "244.2deg", pitch: "-4.4deg" } },
+      },
       { nodeId: "primary-bedroom", position: { yaw: "97.9deg", pitch: "-23.9deg" } },
     ],
   },
@@ -48,8 +60,16 @@ export const scenes: VirtualTourNode[] = [
     links: [
       { nodeId: "kitchen-dining", position: { yaw: "242.4deg", pitch: "-52.4deg" } },
       { nodeId: "bedroom-1", position: { yaw: "335.8deg", pitch: "-36.8deg" } },
-      { nodeId: "bedroom-2", position: { yaw: "151.1deg", pitch: "-56.0deg" } },
-      { nodeId: "primary-bedroom", position: { yaw: "250.2deg", pitch: "-15.5deg" } },
+      {
+        nodeId: "bedroom-2",
+        position: { yaw: "151.1deg", pitch: "-56.0deg" },
+        data: { arrivalView: { yaw: "22.1deg", pitch: "-5.9deg" } },
+      },
+      {
+        nodeId: "primary-bedroom",
+        position: { yaw: "250.2deg", pitch: "-15.5deg" },
+        data: { arrivalView: { yaw: "358.0deg", pitch: "-2.2deg" } },
+      },
     ],
   },
   {
@@ -57,7 +77,11 @@ export const scenes: VirtualTourNode[] = [
     name: "Dormitorio 1",
     panorama: tilesFor("bedroom-1"),
     links: [
-      { nodeId: "hallway", position: { yaw: "122.4deg", pitch: "-48.5deg" } },
+      {
+        nodeId: "hallway",
+        position: { yaw: "122.4deg", pitch: "-48.5deg" },
+        data: { arrivalView: { yaw: "152.5deg", pitch: "-7.9deg" } },
+      },
       { nodeId: "bedroom-2", position: { yaw: "121.2deg", pitch: "-21.5deg" } },
     ],
   },
@@ -66,7 +90,11 @@ export const scenes: VirtualTourNode[] = [
     name: "Dormitorio 2",
     panorama: tilesFor("bedroom-2"),
     links: [
-      { nodeId: "hallway", position: { yaw: "247.9deg", pitch: "-50.5deg" } },
+      {
+        nodeId: "hallway",
+        position: { yaw: "247.9deg", pitch: "-50.5deg" },
+        data: { arrivalView: { yaw: "334.4deg", pitch: "-6.7deg" } },
+      },
       { nodeId: "bedroom-1", position: { yaw: "253.2deg", pitch: "-21.6deg" } },
     ],
   },

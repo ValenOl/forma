@@ -44,7 +44,7 @@ export function createTourViewer(container: HTMLElement) {
           // defines data.arrivalView (see scenes.ts), use that instead.
           transitionOptions: (_toNode: unknown, _fromNode: unknown, fromLink?: VirtualTourLink) => ({
             effect: "fade" as const,
-            speed: "8rpm",
+            speed: "20rpm",
             rotation: true,
             showLoader: false,
             ...(fromLink?.data?.arrivalView ? { rotateTo: fromLink.data.arrivalView } : {}),

@@ -83,7 +83,7 @@ export const scenes: VirtualTourNode[] = [
     id: "primary-bathroom",
     name: "Baño en Suite",
     panorama: tilesFor("primary-bathroom"),
-    links: [{ nodeId: "primary-bedroom", position: { yaw: "-14deg", pitch: "0deg" } }],
+    links: [{ nodeId: "primary-bedroom", position: { yaw: "355.2deg", pitch: "-40.3deg" } }],
   },
   {
     id: "exterior",
